@@ -171,6 +171,7 @@ function vista(name){
   const p = { entrada:[150,165,206], aerea:[87,470,109], ducha:[140,150,185], pileta:[110,130,150] }[name];
   camera.position.set(...p); controls.target.set(...t); controls.update();
 }
+window.vista = vista;
 vista('entrada');
 
 addEventListener('resize', ()=>{
