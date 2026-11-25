@@ -28,7 +28,7 @@
     <button onclick="vista('pileta')">Vista pileta</button>
   </div>
   <div id="legend">
-    Ducha 110×75 (entrada 45) · Mueble 89×45 · Ventana 30×70 a +150 ·
+    Ducha 110×75 (entrada 45) · Mueble 89×45 · Ventana 30×100 a +120 ·
     Inodoro 68×40 · Almacenaje 85×25×160 · Toallero
   </div>
 </div>
@@ -92,7 +92,7 @@ drain.position.set(37.5,1,55); scene.add(drain);
 // Norte (z=0) con ventana 30x70 a +150: apertura x=85..115, y=150..220
 box(85,H,10, 42.5,H/2,-5, M.wall);                      // tramo izq
 box(59,H,10, 144.5,H/2,-5, M.wall);                     // tramo der
-box(30,150,10, 100,75,-5, M.wall);                      // bajo ventana
+box(30,120,10, 100,60,-5, M.wall);                      // bajo ventana
 box(30,50,10, 100,245,-5, M.wall);                      // sobre ventana
 // Sur (z=D) con puerta x=89..164 h=200
 box(89,H,10, 44.5,H/2,D+5, M.wall);
@@ -103,11 +103,11 @@ box(10,H,D+20, -5,H/2,D/2, M.wall);
 box(10,H,D+20, W+5,H/2,D/2, M.wall);
 
 // ventana: marco + vidrio + cielo
-box(32,72,3, 100,185,-6, M.frame);
-const wglass = new THREE.Mesh(new THREE.PlaneGeometry(30,70), M.glass);
-wglass.position.set(100,185,-4); scene.add(wglass);
+box(32,102,3, 100,170,-6, M.frame);
+const wglass = new THREE.Mesh(new THREE.PlaneGeometry(30,100), M.glass);
+wglass.position.set(100,170,-4); scene.add(wglass);
 const sky = new THREE.Mesh(new THREE.PlaneGeometry(60,120), M.sky);
-sky.position.set(100,185,-30); scene.add(sky);
+sky.position.set(100,170,-30); scene.add(sky);
 
 // ---------- DUCHA 110x75 ----------
 // paño sur fijo (z=110) y paño este fijo (x=75, z 0-65); entrada 45 (z 65-110)
