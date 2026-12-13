@@ -29,8 +29,8 @@
     <button onclick="vista('inodoro')">Vista inodoro</button>
   </div>
   <div id="legend">
-    Ducha 110×75 (entrada 45) · Pileta 80×45 + espejo 80 · Ventana 30×100 a +120 ·
-    Inodoro 68×40 al fondo · Toallero
+    Ducha 110×75 (entrada 45) · Pileta 80×45 + espejo 80 · Ventana 40×100 a +120 ·
+    Inodoro 68×40 al fondo (30 de pared der.) · Toallero
   </div>
 </div>
 <div id="err">No se pudo cargar three.js desde el CDN.<br>Verificá la conexión a internet y recargá.</div>
@@ -90,11 +90,11 @@ const drain = new THREE.Mesh(new THREE.CylinderGeometry(5,5,1,24), M.dark);
 drain.position.set(37.5,1,55); scene.add(drain);
 
 // ---------- PAREDES ----------
-// Norte (z=0) con ventana 30x70 a +150: apertura x=85..115, y=150..220
-box(85,H,10, 42.5,H/2,-5, M.wall);                      // tramo izq
-box(59,H,10, 144.5,H/2,-5, M.wall);                     // tramo der
-box(30,120,10, 100,60,-5, M.wall);                      // bajo ventana
-box(30,50,10, 100,245,-5, M.wall);                      // sobre ventana
+// Norte (z=0) con ventana 40x100 a +120: apertura x=125..165, y=120..220
+box(125,H,10, 62.5,H/2,-5, M.wall);                     // tramo izq
+box(9,H,10, 169.5,H/2,-5, M.wall);                      // tramo der
+box(40,120,10, 145,60,-5, M.wall);                      // bajo ventana
+box(40,50,10, 145,245,-5, M.wall);                      // sobre ventana
 // Sur (z=D) con puerta x=89..164 h=200
 box(89,H,10, 44.5,H/2,D+5, M.wall);
 box(10,H,10, 169,H/2,D+5, M.wall);
@@ -104,11 +104,11 @@ box(10,H,D+20, -5,H/2,D/2, M.wall);
 box(10,H,D+20, W+5,H/2,D/2, M.wall);
 
 // ventana: marco + vidrio + cielo
-box(32,102,3, 100,170,-6, M.frame);
-const wglass = new THREE.Mesh(new THREE.PlaneGeometry(30,100), M.glass);
-wglass.position.set(100,170,-4); scene.add(wglass);
-const sky = new THREE.Mesh(new THREE.PlaneGeometry(60,120), M.sky);
-sky.position.set(100,170,-30); scene.add(sky);
+box(42,102,3, 145,170,-6, M.frame);
+const wglass = new THREE.Mesh(new THREE.PlaneGeometry(40,100), M.glass);
+wglass.position.set(145,170,-4); scene.add(wglass);
+const sky = new THREE.Mesh(new THREE.PlaneGeometry(70,120), M.sky);
+sky.position.set(145,170,-30); scene.add(sky);
 
 // ---------- DUCHA 110x75 ----------
 // paño sur fijo (z=110) y paño este fijo (x=75, z 0-65); entrada 45 (z 65-110)
@@ -124,14 +124,14 @@ head.position.set(50,203,15); scene.add(head);
 // grifería baja
 box(12,14,6, 50,120,4, M.dark);
 
-// ---------- PILETA 80x45 pared oeste (x 0-45, z 115-195) ----------
-box(45,80,78, 22.5,40,155, M.wood);                     // cuerpo
-box(45,4,80, 22.5,84,155, M.white);                     // mesada
+// ---------- PILETA 80x45 pared oeste (x 0-45, z 120-200) ----------
+box(45,80,80, 22.5,40,160, M.wood);                     // cuerpo
+box(45,4,80, 22.5,84,160, M.white);                     // mesada
 const basin = new THREE.Mesh(new THREE.CylinderGeometry(17,14,10,32), M.white);
-basin.position.set(22,90,155); scene.add(basin);        // pileta
-box(4,20,4, 8,96,150, M.dark);                          // grifería
+basin.position.set(22,90,160); scene.add(basin);        // pileta
+box(4,20,4, 8,96,155, M.dark);                          // grifería
 // espejo 80 sobre pileta, pared oeste
-box(1.5,90,80, 0.8,145,155, M.mirror,false);
+box(1.5,90,80, 0.8,145,160, M.mirror,false);
 
 // ---------- INODORO 68x40 pared norte (x 104-144, z 0-68) ----------
 box(40,70,18, 124,35,9, M.white);                       // tanque
