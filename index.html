@@ -29,7 +29,7 @@
     <button onclick="vista('inodoro')">Vista inodoro</button>
   </div>
   <div id="legend">
-    Ducha 110×75 (entrada 45) · Pileta 80×45 suspendida + espejo 80 · Ventana 40×100 a +120 ·
+    Ducha 110×75 (entrada 45, desagüe lineal 70×10) · Pileta 80×45 suspendida + espejo 80 · Ventana 40×100 a +120 ·
     Inodoro 68×40 al fondo (30 de pared der.) · Toallero en pared de la puerta
   </div>
 </div>
@@ -86,8 +86,7 @@ function box(w,h,d, x,y,z, mat, shadow=true){
 // ---------- PISO ----------
 box(W,2,D, W/2,-1,D/2, M.floor);
 box(75,1.2,110, 37.5,0.6,55, M.showerfloor);            // base ducha
-const drain = new THREE.Mesh(new THREE.CylinderGeometry(5,5,1,24), M.dark);
-drain.position.set(37.5,1,55); scene.add(drain);
+box(70,1.2,10, 37.5,0.6,5, M.dark);                     // desagüe lineal 70x10
 
 // ---------- PAREDES ----------
 // Norte (z=0) con ventana 40x100 a +120: apertura x=85..125, y=120..220
