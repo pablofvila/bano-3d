@@ -29,8 +29,8 @@
     <button onclick="vista('inodoro')">Vista inodoro</button>
   </div>
   <div id="legend">
-    Ducha 110×75 (entrada 45) · Pileta 80×45 + espejo 80 · Ventana 40×100 a +120 ·
-    Inodoro 68×40 al fondo (30 de pared der.) · Toallero
+    Ducha 110×75 (entrada 45) · Pileta 80×45 suspendida + espejo 80 · Ventana 40×100 a +120 ·
+    Inodoro 68×40 al fondo (30 de pared der.) · Toallero en pared de la puerta
   </div>
 </div>
 <div id="err">No se pudo cargar three.js desde el CDN.<br>Verificá la conexión a internet y recargá.</div>
@@ -90,11 +90,11 @@ const drain = new THREE.Mesh(new THREE.CylinderGeometry(5,5,1,24), M.dark);
 drain.position.set(37.5,1,55); scene.add(drain);
 
 // ---------- PAREDES ----------
-// Norte (z=0) con ventana 40x100 a +120: apertura x=125..165, y=120..220
-box(125,H,10, 62.5,H/2,-5, M.wall);                     // tramo izq
-box(9,H,10, 169.5,H/2,-5, M.wall);                      // tramo der
-box(40,120,10, 145,60,-5, M.wall);                      // bajo ventana
-box(40,50,10, 145,245,-5, M.wall);                      // sobre ventana
+// Norte (z=0) con ventana 40x100 a +120: apertura x=85..125, y=120..220
+box(85,H,10, 42.5,H/2,-5, M.wall);                      // tramo izq
+box(49,H,10, 149.5,H/2,-5, M.wall);                     // tramo der
+box(40,120,10, 105,60,-5, M.wall);                      // bajo ventana
+box(40,50,10, 105,245,-5, M.wall);                      // sobre ventana
 // Sur (z=D) con puerta x=89..164 h=200
 box(89,H,10, 44.5,H/2,D+5, M.wall);
 box(10,H,10, 169,H/2,D+5, M.wall);
@@ -104,11 +104,11 @@ box(10,H,D+20, -5,H/2,D/2, M.wall);
 box(10,H,D+20, W+5,H/2,D/2, M.wall);
 
 // ventana: marco + vidrio + cielo
-box(42,102,3, 145,170,-6, M.frame);
+box(42,102,3, 105,170,-6, M.frame);
 const wglass = new THREE.Mesh(new THREE.PlaneGeometry(40,100), M.glass);
-wglass.position.set(145,170,-4); scene.add(wglass);
+wglass.position.set(105,170,-4); scene.add(wglass);
 const sky = new THREE.Mesh(new THREE.PlaneGeometry(70,120), M.sky);
-sky.position.set(145,170,-30); scene.add(sky);
+sky.position.set(105,170,-30); scene.add(sky);
 
 // ---------- DUCHA 110x75 ----------
 // paño sur fijo (z=110) y paño este fijo (x=75, z 0-65); entrada 45 (z 65-110)
@@ -124,12 +124,12 @@ head.position.set(50,203,15); scene.add(head);
 // grifería baja
 box(12,14,6, 50,120,4, M.dark);
 
-// ---------- PILETA 80x45 pared oeste (x 0-45, z 120-200) ----------
-box(45,80,80, 22.5,40,160, M.wood);                     // cuerpo
-box(45,4,80, 22.5,84,160, M.white);                     // mesada
+// ---------- PILETA 80x45 pared oeste, suspendida a +30 (z 120-200) ----------
+box(45,50,80, 22.5,55,160, M.wood);                     // cuerpo (y 30-80)
+box(45,4,80, 22.5,82,160, M.white);                     // mesada (top +84)
 const basin = new THREE.Mesh(new THREE.CylinderGeometry(17,14,10,32), M.white);
-basin.position.set(22,90,160); scene.add(basin);        // pileta
-box(4,20,4, 8,96,155, M.dark);                          // grifería
+basin.position.set(22,89,160); scene.add(basin);        // pileta
+box(4,20,4, 8,94,155, M.dark);                          // grifería
 // espejo 80 sobre pileta, pared oeste
 box(1.5,90,80, 0.8,145,160, M.mirror,false);
 
@@ -139,10 +139,10 @@ box(36,32,50, 124,16,43, M.white);                      // cuerpo
 const seat = new THREE.Mesh(new THREE.CylinderGeometry(17,15,6,32), M.white);
 seat.position.set(124,36,52); scene.add(seat);          // asiento
 
-// ---------- TOALLERO pared este ----------
+// ---------- TOALLERO pared sur, tramo libre (x 33-77) ----------
 const bar = new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,44,12), M.dark);
-bar.rotation.x = Math.PI/2; bar.position.set(171,125,60); scene.add(bar);
-box(3,8,3, 172,125,40, M.dark); box(3,8,3, 172,125,80, M.dark);
+bar.rotation.z = Math.PI/2; bar.position.set(55,125,212); scene.add(bar);
+box(3,8,3, 35,125,214, M.dark); box(3,8,3, 75,125,214, M.dark);
 
 // ---------- PUERTA (hoja 75x200, bisagra x=164, entreabierta) ----------
 const doorG = new THREE.Group(); doorG.position.set(164,0,D); scene.add(doorG);
