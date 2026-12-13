@@ -26,10 +26,11 @@
     <button onclick="vista('aerea')">Vista aérea</button>
     <button onclick="vista('ducha')">Vista ducha</button>
     <button onclick="vista('pileta')">Vista pileta</button>
+    <button onclick="vista('inodoro')">Vista inodoro</button>
   </div>
   <div id="legend">
-    Ducha 110×75 (entrada 45) · Mueble 89×45 · Ventana 30×100 a +120 ·
-    Inodoro 68×40 · Almacenaje 85×25×160 · Toallero
+    Ducha 110×75 (entrada 45) · Pileta 80×45 + espejo 80 · Ventana 30×100 a +120 ·
+    Inodoro 68×40 al fondo · Toallero
   </div>
 </div>
 <div id="err">No se pudo cargar three.js desde el CDN.<br>Verificá la conexión a internet y recargá.</div>
@@ -123,23 +124,20 @@ head.position.set(50,203,15); scene.add(head);
 // grifería baja
 box(12,14,6, 50,120,4, M.dark);
 
-// ---------- MUEBLE 89x45 + pileta ----------
-box(89,80,43, 129.5,40,22.5, M.wood);                   // cuerpo
-box(89,4,45, 129.5,84,22.5, M.white);                   // mesada
+// ---------- PILETA 80x45 pared oeste (x 0-45, z 115-195) ----------
+box(45,80,78, 22.5,40,155, M.wood);                     // cuerpo
+box(45,4,80, 22.5,84,155, M.white);                     // mesada
 const basin = new THREE.Mesh(new THREE.CylinderGeometry(17,14,10,32), M.white);
-basin.position.set(150,90,24); scene.add(basin);        // pileta corrida a la der
-box(4,20,4, 150,96,8, M.dark);                          // grifería
-// espejo 54 sobre pileta (x 120-174, +100 a +190, 5cm de la ventana)
-box(54,90,1.5, 147,145,0.8, M.mirror,false);
+basin.position.set(22,90,155); scene.add(basin);        // pileta
+box(4,20,4, 8,96,150, M.dark);                          // grifería
+// espejo 80 sobre pileta, pared oeste
+box(1.5,90,80, 0.8,145,155, M.mirror,false);
 
-// ---------- INODORO 68x40 (x 0-68, z 130-170) ----------
-box(18,70,40, 9,35,150, M.white);                       // tanque
-box(50,32,36, 43,16,150, M.white);                      // cuerpo
+// ---------- INODORO 68x40 pared norte (x 104-144, z 0-68) ----------
+box(40,70,18, 124,35,9, M.white);                       // tanque
+box(36,32,50, 124,16,43, M.white);                      // cuerpo
 const seat = new THREE.Mesh(new THREE.CylinderGeometry(17,15,6,32), M.white);
-seat.position.set(45,36,150); scene.add(seat);          // asiento
-
-// ---------- ALMACENAJE 85x25x160 (pared sur, x 0-85, z 192-217) ----------
-box(85,160,25, 42.5,80,204.5, M.wood);
+seat.position.set(124,36,52); scene.add(seat);          // asiento
 
 // ---------- TOALLERO pared este ----------
 const bar = new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,44,12), M.dark);
@@ -167,8 +165,8 @@ ceil.position.set(87,262,108); scene.add(ceil);
 
 // ---------- VISTAS ----------
 function vista(name){
-  const t = { entrada:[60,60,60], aerea:[87,0,108], ducha:[37,40,55], pileta:[130,80,10] }[name];
-  const p = { entrada:[150,165,206], aerea:[87,470,109], ducha:[140,150,185], pileta:[110,130,150] }[name];
+  const t = { entrada:[60,60,60], aerea:[87,0,108], ducha:[37,40,55], pileta:[20,60,155], inodoro:[124,50,40] }[name];
+  const p = { entrada:[150,165,206], aerea:[87,470,109], ducha:[140,150,185], pileta:[140,140,130], inodoro:[60,140,170] }[name];
   camera.position.set(...p); controls.target.set(...t); controls.update();
 }
 window.vista = vista;
