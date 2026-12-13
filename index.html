@@ -29,8 +29,8 @@
     <button onclick="vista('inodoro')">Vista inodoro</button>
   </div>
   <div id="legend">
-    Ducha 110×75 (entrada 45, desagüe lineal 70×10) · Pileta 80×45 suspendida + espejo 80 · Ventana 40×100 a +120 ·
-    Inodoro 68×40 al fondo (30 de pared der.) · Toallero en pared de la puerta
+    Ducha 110×75 (entrada 55, desagüe lineal 70×10) · Pileta 80×45 suspendida + espejo 80 · Ventana 40×100 a +120 ·
+    Inodoro 68×40 al fondo (25 de pared der.) · Toallero en pared de la puerta
   </div>
 </div>
 <div id="err">No se pudo cargar three.js desde el CDN.<br>Verificá la conexión a internet y recargá.</div>
@@ -110,11 +110,11 @@ const sky = new THREE.Mesh(new THREE.PlaneGeometry(70,120), M.sky);
 sky.position.set(105,170,-30); scene.add(sky);
 
 // ---------- DUCHA 110x75 ----------
-// paño sur fijo (z=110) y paño este fijo (x=75, z 0-65); entrada 45 (z 65-110)
+// paño sur fijo (z=110) y paño este fijo (x=75, z 0-55); entrada 55 (z 55-110)
 box(75,200,0.8, 37.5,100,110, M.glass,false);
-box(0.8,200,65, 75,100,32.5, M.glass,false);
+box(0.8,200,55, 75,100,27.5, M.glass,false);
 box(75,3,3, 37.5,201,110, M.frame);                     // perfil sup.
-box(3,3,65, 75,201,32.5, M.frame);
+box(3,3,55, 75,201,27.5, M.frame);
 // grifería: brazo + rociador en pared norte
 const arm = new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,16,12), M.dark);
 arm.rotation.x = Math.PI/2; arm.position.set(50,205,8); scene.add(arm);
@@ -132,11 +132,11 @@ box(4,20,4, 8,94,155, M.dark);                          // grifería
 // espejo 80 sobre pileta, pared oeste
 box(1.5,90,80, 0.8,145,160, M.mirror,false);
 
-// ---------- INODORO 68x40 pared norte (x 104-144, z 0-68) ----------
-box(40,70,18, 124,35,9, M.white);                       // tanque
-box(36,32,50, 124,16,43, M.white);                      // cuerpo
+// ---------- INODORO 68x40 pared norte (x 109-149, z 0-68) ----------
+box(40,70,18, 129,35,9, M.white);                       // tanque
+box(36,32,50, 129,16,43, M.white);                      // cuerpo
 const seat = new THREE.Mesh(new THREE.CylinderGeometry(17,15,6,32), M.white);
-seat.position.set(124,36,52); scene.add(seat);          // asiento
+seat.position.set(129,36,52); scene.add(seat);          // asiento
 
 // ---------- TOALLERO pared sur, tramo libre (x 33-77) ----------
 const bar = new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,44,12), M.dark);
@@ -164,7 +164,7 @@ ceil.position.set(87,262,108); scene.add(ceil);
 
 // ---------- VISTAS ----------
 function vista(name){
-  const t = { entrada:[60,60,60], aerea:[87,0,108], ducha:[37,40,55], pileta:[20,60,155], inodoro:[124,50,40] }[name];
+  const t = { entrada:[60,60,60], aerea:[87,0,108], ducha:[37,40,55], pileta:[20,60,155], inodoro:[129,50,40] }[name];
   const p = { entrada:[150,165,206], aerea:[87,470,109], ducha:[140,150,185], pileta:[140,140,130], inodoro:[60,140,170] }[name];
   camera.position.set(...p); controls.target.set(...t); controls.update();
 }
